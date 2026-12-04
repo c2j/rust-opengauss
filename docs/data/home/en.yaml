@@ -1,0 +1,128 @@
+sections:
+  - hero
+  - command-box
+  - cards
+  - metrics
+  - faq
+  - cta
+
+hero:
+  eyebrow: openGauss · MCP · CLI · Rust driver
+  title_lines:
+    - Talk to openGauss from
+    - your terminal or your AI.
+  desc: >
+    gaussdb is a single binary that speaks the openGauss/PostgreSQL wire
+    protocol with zero FFI dependencies — run it as an MCP server for LLM
+    clients, as a SQL CLI, or as an interactive REPL.
+  note: Pre-built binaries on GitHub Releases. Rust 1.85+ to build from source.
+  actions:
+    - label: Get started
+      url: docs/
+      icon: fa-solid fa-book-open
+      style: primary
+    - label: CLI reference
+      url: docs/cli-reference/
+      icon: fa-solid fa-terminal
+      style: ghost
+
+command-box:
+  eyebrow: One loop
+  title: Connect, check, query
+  code: |
+    export GAUSSDB_URL="host=127.0.0.1 user=gaussdb password=secret dbname=postgres"
+    gaussdb check
+    gaussdb cli --sql "SELECT version()"
+  lang: bash
+  note: Passwords migrate to the OS keychain automatically on first connection.
+
+cards:
+  eyebrow: What it does
+  title: Three surfaces, one binary
+  columns: 3
+  link_label: Read the guide
+  items:
+    - name: MCP server
+      icon: fa-solid fa-robot
+      meta: stdio transport · 6 tools
+      desc: Database introspection tools for MCP-compatible AI assistants, with multi-connection support and per-call connection switching.
+      url: docs/mcp/
+    - name: SQL CLI
+      icon: fa-solid fa-terminal
+      meta: table / json / vertical / csv
+      desc: Execute SQL from --sql, --file, or stdin; DML and DDL supported; streaming CSV export for large result sets.
+      url: docs/cli-reference/
+    - name: Interactive REPL
+      icon: fa-solid fa-keyboard
+      meta: gaussdb cli -i
+      desc: Readline-style shell with history, multi-line input, dot commands, and per-connection persistent history.
+      url: docs/cli-reference/
+    - name: Connection diagnostics
+      icon: fa-solid fa-stethoscope
+      meta: gaussdb check
+      desc: Three-pass connectivity check (NoTls → TLS-skip → TLS-verify) with server version, GUC config, and TLS certificate details.
+      url: docs/cli-reference/
+    - name: Rust driver crates
+      icon: fa-brands fa-rust
+      meta: workspace library crates
+      desc: Embed openGauss access in your own Rust programs — driver, protocol, types, TLS connectors, and a tokio async facade.
+      url: docs/architecture/
+    - name: Secure credentials
+      icon: fa-solid fa-key
+      meta: OS keychain
+      desc: Passwords stored in macOS Keychain / Windows Credential Manager / Linux Secret Service; plaintext config entries auto-migrate on first connect.
+      url: docs/getting-started/
+
+metrics:
+  eyebrow: Count it yourself
+  title: Surfaces in the current release
+  desc: Every number is checkable against the repository of rust-opengauss (gaussdb-mcp v0.5.5).
+  columns: 4
+  items:
+    - value: "6"
+      label: MCP tools
+      desc: info, tables, metadata, query, plan, connections
+      icon: fa-solid fa-robot
+    - value: "4"
+      label: CLI subcommands
+      desc: mcp, cli, check, store-password
+      icon: fa-solid fa-terminal
+    - value: "4"
+      label: output formats
+      desc: table, json, vertical, csv
+      icon: fa-solid fa-table-columns
+    - value: "8"
+      label: library crates
+      desc: plus gaussdb-mcp and codegen tools
+      icon: fa-brands fa-rust
+
+faq:
+  eyebrow: Questions
+  title: Before you start
+  items:
+    - question: Does gaussdb need libpq or any C library?
+      answer: >
+        No. It implements the openGauss/PostgreSQL wire protocol natively in
+        Rust — zero FFI dependencies.
+      open: true
+    - question: Where does the password live?
+      answer: >
+        Plaintext passwords in the config file are migrated to the OS
+        keychain on first successful connection; the config entry is rewritten
+        to `password = "keyring"`. You can also set it explicitly with
+        `gaussdb store-password`.
+    - question: Can I point MCP tools at different databases?
+      answer: >
+        Yes. Configure named connections in ~/.gaussdb.toml and pass
+        `connection_name` per tool call; `default_connection` is the fallback.
+    - question: Is execute_query restricted to read-only SQL?
+      answer: >
+        Yes — the MCP execute_query tool accepts SELECT or EXPLAIN only.
+        Writes go through the CLI mode, which supports DML and DDL.
+
+cta:
+  title: Start from the getting-started guide.
+  desc: Install the binary, configure a connection, and run your first query in minutes.
+  label: Read the docs
+  url: docs/
+  style: primary

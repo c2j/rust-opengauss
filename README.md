@@ -4,6 +4,8 @@ A standalone MCP (Model Context Protocol) server for [openGauss](https://opengau
 
 Built on the openGauss/PostgreSQL wire protocol (v3.0+) with **zero FFI dependencies** — no libpq, no C libraries.
 
+📄 Documentation: https://c2j.github.io/rust-opengauss/ （含离线包 rust-opengauss-docs-offline.zip 下载）
+
 ## Features
 
 - **MCP Server** — 6 tools for database introspection via MCP protocol over stdio
