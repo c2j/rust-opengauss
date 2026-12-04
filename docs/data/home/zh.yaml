@@ -1,0 +1,124 @@
+sections:
+  - hero
+  - command-box
+  - cards
+  - metrics
+  - faq
+  - cta
+
+hero:
+  eyebrow: openGauss · MCP · CLI · Rust 驱动
+  title_lines:
+    - 在终端或 AI 助手中
+    - 直接访问 openGauss。
+  desc: >
+    gaussdb 是单一二进制,原生实现 openGauss/PostgreSQL 线协议,零 FFI 依赖——
+    可作为 MCP 服务接入 LLM 客户端,也可作为 SQL CLI 或交互式 REPL 使用。
+  note: GitHub Releases 提供预编译二进制;源码构建需要 Rust 1.85+。
+  actions:
+    - label: 快速上手
+      url: zh/docs/
+      icon: fa-solid fa-book-open
+      style: primary
+    - label: CLI 参考
+      url: zh/docs/cli-reference/
+      icon: fa-solid fa-terminal
+      style: ghost
+
+command-box:
+  eyebrow: 一轮操作
+  title: 连接、检查、查询
+  code: |
+    export GAUSSDB_URL="host=127.0.0.1 user=gaussdb password=secret dbname=postgres"
+    gaussdb check
+    gaussdb cli --sql "SELECT version()"
+  lang: bash
+  note: 密码会在首次连接时自动迁移到操作系统钥匙串。
+
+cards:
+  eyebrow: 功能一览
+  title: 一个二进制,三种用法
+  columns: 3
+  link_label: 阅读指南
+  items:
+    - name: MCP 服务
+      icon: fa-solid fa-robot
+      meta: stdio 传输 · 6 个工具
+      desc: 面向 MCP 兼容 AI 助手的数据库内省工具,支持多连接配置与按调用切换连接。
+      url: zh/docs/mcp/
+    - name: SQL CLI
+      icon: fa-solid fa-terminal
+      meta: table / json / vertical / csv
+      desc: 通过 --sql、--file 或 stdin 执行 SQL;支持 DML 与 DDL;CSV 流式导出适合大结果集。
+      url: zh/docs/cli-reference/
+    - name: 交互式 REPL
+      icon: fa-solid fa-keyboard
+      meta: gaussdb cli -i
+      desc: readline 风格的 SQL 外壳,带历史记录、多行输入、dot 命令与按连接持久化的历史。
+      url: zh/docs/cli-reference/
+    - name: 连接诊断
+      icon: fa-solid fa-stethoscope
+      meta: gaussdb check
+      desc: 三段式连通性检查(NoTls → 跳过证书校验的 TLS → 完整校验),输出服务器版本、GUC 配置与 TLS 证书详情。
+      url: zh/docs/cli-reference/
+    - name: Rust 驱动 crate
+      icon: fa-brands fa-rust
+      meta: workspace 库 crate
+      desc: 在自己的 Rust 程序中嵌入 openGauss 访问能力——驱动、协议、类型、TLS 连接器与 tokio 异步封装。
+      url: zh/docs/architecture/
+    - name: 安全凭据管理
+      icon: fa-solid fa-key
+      meta: 操作系统钥匙串
+      desc: 密码存于 macOS 钥匙串 / Windows 凭据管理器 / Linux Secret Service;配置中的明文密码首次连接时自动迁移。
+      url: zh/docs/getting-started/
+
+metrics:
+  eyebrow: 自己数一遍
+  title: 当前版本的接口规模
+  desc: 每个数字都能对照 rust-opengauss 仓库(gaussdb-mcp v0.5.5)核实。
+  columns: 4
+  items:
+    - value: "6"
+      label: MCP 工具
+      desc: 信息、表、元数据、查询、执行计划、连接列表
+      icon: fa-solid fa-robot
+    - value: "4"
+      label: CLI 子命令
+      desc: mcp、cli、check、store-password
+      icon: fa-solid fa-terminal
+    - value: "4"
+      label: 输出格式
+      desc: table、json、vertical、csv
+      icon: fa-solid fa-table-columns
+    - value: "8"
+      label: 库 crate
+      desc: 另有 gaussdb-mcp 与 codegen 工具
+      icon: fa-brands fa-rust
+
+faq:
+  eyebrow: 常见问题
+  title: 开始之前
+  items:
+    - question: gaussdb 需要 libpq 或任何 C 库吗?
+      answer: >
+        不需要。它在 Rust 中原生实现 openGauss/PostgreSQL 线协议,零 FFI 依赖。
+      open: true
+    - question: 密码存在哪里?
+      answer: >
+        配置文件中的明文密码会在首次成功连接时迁移到操作系统钥匙串,配置项被改写为
+        `password = "keyring"`。也可以用 `gaussdb store-password` 显式设置。
+    - question: MCP 工具能否指定不同的数据库?
+      answer: >
+        可以。在 ~/.gaussdb.toml 中配置命名连接,按工具调用传 `connection_name`;
+        未指定时使用 `default_connection`。
+    - question: execute_query 是否只读?
+      answer: >
+        是——MCP 的 execute_query 仅接受 SELECT 或 EXPLAIN。写操作请走 CLI 模式,
+        它支持 DML 与 DDL。
+
+cta:
+  title: 从快速上手指南开始。
+  desc: 安装二进制、配置连接,几分钟内跑通第一个查询。
+  label: 阅读文档
+  url: zh/docs/
+  style: primary
